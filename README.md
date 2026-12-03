@@ -1,3 +1,25 @@
+# urg_node — UNICORN Racing fork
+
+Branch **`unicorn`** = upstream [ros-drivers/urg_node](https://github.com/ros-drivers/urg_node) **1.1.2** plus the
+changes we run on our cars (BSD license kept). Builds on ROS 2 **Jazzy and Humble** (CI). Dependencies (`urg_c`,
+`laser_proc`, `urg_node_msgs`) come from apt through rosdep.
+
+| Change | Why |
+|---|---|
+| `/scan` published with `SensorDataQoS` (best effort) | a subscriber that asks for reliable fails visibly instead of connecting silently; on one computer a slow reliable subscriber measured no cost either way ([measurement](https://github.com/unicorn-racing/roboracer-agent-kit/tree/main/skills/dds-benchmark)) |
+| launch defaults: Ethernet `192.168.0.10`, intensities on, `urg_lidar.launch.xml` for ROS 2 | how our UST lidars are wired |
+| macOS build fix, English comments | a Mac mini ran the car in 2026-06 |
+
+**Scan stamps.** The driver stamps a scan at the PC receive time + `system_latency` (from `calibrate_time`) +
+`default_user_latency` + an angular offset. With `calibrate_time: false` our stamps were 28.18 ms late (fit against
+ground truth; localization error doubled). Correct it here (`calibrate_time: true` or a measured
+`default_user_latency`), and nowhere else.
+
+History: the team's commits from `sensor/urg_node` of
+[HMCL-UNIST/unicorn-racing-stack](https://github.com/HMCL-UNIST/unicorn-racing-stack), re-applied on the upstream tag.
+
+---
+
 urg_node
 ===================
 
